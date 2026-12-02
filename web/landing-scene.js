@@ -241,19 +241,30 @@
 
   const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting || !motion.matches) continue;
+      if (!entry.isIntersecting || !motion.matches || entry.target.hasAttribute("data-revealed")) continue;
+      entry.target.dataset.revealed = "";
       entry.target.dataset.arrived = "";
       observer.unobserve(entry.target);
     }
   }, {threshold: .28}) : null;
 
+  for (const surface of reveal) {
+    surface.addEventListener("animationend", (event) => {
+      if (event.animationName === "unfold" || event.animationName === "turn-orbit" ||
+          (event.animationName === "separate-paper" && event.target.matches(".case-layers span:last-child"))) {
+        surface.removeAttribute("data-arrived");
+      }
+    });
+  }
+
   function syncMotion() {
     if (motion.matches) {
       for (const surface of reveal) {
-        if (!surface.hasAttribute("data-arrived")) observer?.observe(surface);
+        if (!surface.hasAttribute("data-revealed")) observer?.observe(surface);
       }
     } else {
       observer?.disconnect();
+      for (const surface of reveal) surface.removeAttribute("data-arrived");
       for (const surface of surfaces) reset(surface);
     }
   }
