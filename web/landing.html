@@ -23,12 +23,12 @@
   <a class="button button-small" href="/start">Start interview <span aria-hidden="true">↗</span></a>
 </header>
 
-<main class="shell" id="content" tabindex="-1">
-  <section class="hero" aria-labelledby="hero-title">
+<main id="content" tabindex="-1">
+  <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> The problem intake studio</p>
-      <h1 id="hero-title"><span>Better questions.</span><em>Better briefs.</em></h1>
-      <p class="intro">Describe a problem in your own words. Birbal asks follow-up questions, checks what’s known, and drafts a brief builders can act on.</p>
+      <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Birbal / Problem intake studio</p>
+      <h1 id="hero-title"><span>Talk it out.</span><em>Build from it.</em></h1>
+      <p class="intro">Give Birbal the messy version. It asks the next question, separates what you saw from what you guessed, and turns it into a brief builders can use.</p>
       <div class="actions">
         <a class="button primary" href="/start">Start an interview <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href="/start?demo=1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 7 5-7 5z"/></svg> Try the demo</a>
@@ -36,7 +36,7 @@
       <p class="hero-note">Voice or text <span aria-hidden="true">·</span> You approve what gets shared</p>
     </div>
 
-    <figure class="scene" id="scene">
+    <figure class="scene" id="scene" data-depth>
       <figcaption class="scene-top">
         <span><span class="signal-dot" aria-hidden="true"></span> Voice to brief</span>
         <span class="scene-index" aria-hidden="true">FIG. 01</span>
@@ -72,49 +72,104 @@
     </figure>
   </section>
 
-  <div class="language-strip">
-    <span class="eyebrow">Speak in your own words</span>
+  <div class="language-strip shell">
+    <span class="eyebrow"><span aria-hidden="true">+</span> Speak in your own words</span>
     <div>English <span aria-hidden="true">/</span> Hindi <span aria-hidden="true">/</span> Kannada <span aria-hidden="true">/</span> Hinglish</div>
     <small>Briefs are written in English.</small>
   </div>
 
-  <section class="section" id="workflow" aria-labelledby="workflow-title">
-    <p class="eyebrow">01 / The workflow</p>
-    <h2 id="workflow-title">A debrief, not a survey.</h2>
-    <div class="steps">
-      <article><span class="step-number">01 / Ask</span><h3>Start with what happened.</h3><p>Talk or type. Birbal follows the details you share instead of reading a fixed questionnaire.</p></article>
-      <article><span class="step-number">02 / Check</span><h3>Separate facts from guesses.</h3><p>The note-taker links claims to your words and marks what’s seen, heard, guessed, or wished.</p></article>
-      <article><span class="step-number">03 / Review</span><h3>Decide what gets shared.</h3><p>Check the full brief, review sensitive details, and approve a redacted version for builders.</p></article>
+  <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+    <div class="section shell">
+      <p class="eyebrow">01 / The workflow</p>
+      <div class="section-head">
+        <h2 id="workflow-title">A debrief,<br><em>not a survey.</em></h2>
+        <p>One conversation, three steps. Birbal keeps the details a form would miss.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-art" data-depth data-reveal aria-hidden="true">
+            <span class="spec">01 · INPUT</span><span class="cross">+</span>
+            <div class="depth-model">
+              <span class="slab slab-back"></span><span class="slab slab-middle"></span>
+              <div class="slab slab-face">
+                <svg viewBox="0 0 160 66" fill="none"><path d="M8 33h27l9-12 11 28 15-42 15 49 14-36 10 19 9-6h34" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="step-copy"><span class="step-number">01 / Ask</span><h3>Start with what happened.</h3><p>Talk or type. Birbal follows the details you share instead of reading a fixed questionnaire.</p></div>
+        </article>
+        <article class="step">
+          <div class="step-art step-art--ledger" data-depth data-reveal aria-hidden="true">
+            <span class="spec">02 · EVIDENCE</span><span class="cross">+</span>
+            <div class="depth-model">
+              <span class="slab slab-back"></span><span class="slab slab-middle"></span>
+              <div class="slab slab-face">
+                <span class="ledger-row"><b>01</b> SEEN <i></i></span>
+                <span class="ledger-row"><b>02</b> HEARD <i></i></span>
+                <span class="ledger-row"><b>03</b> GUESSED <i></i></span>
+                <span class="ledger-row"><b>04</b> WISHED <i></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="step-copy"><span class="step-number">02 / Check</span><h3>Separate facts from guesses.</h3><p>The note-taker links claims to your words and marks what’s seen, heard, guessed, or wished.</p></div>
+        </article>
+        <article class="step">
+          <div class="step-art step-art--review" data-depth data-reveal aria-hidden="true">
+            <span class="spec">03 · REVIEW</span><span class="cross">+</span>
+            <div class="depth-model">
+              <span class="slab slab-back"></span><span class="slab slab-middle"></span>
+              <div class="slab slab-face">
+                <svg viewBox="0 0 160 66" fill="none"><path d="M80 8 103 17v12c0 13-9 23-23 30-14-7-23-17-23-30V17z" stroke="currentColor" stroke-width="3"/><path d="m71 32 7 7 13-14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 33h31m72 0h31" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="step-copy"><span class="step-number">03 / Review</span><h3>Decide what gets shared.</h3><p>Check the full brief, review sensitive details, and approve a redacted version for builders.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="section example" id="example" aria-labelledby="example-title">
+  <section class="section example shell" id="example" aria-labelledby="example-title">
     <div>
       <p class="eyebrow">02 / A fictional example</p>
-      <h2 id="example-title">From a conversation to a brief.</h2>
-      <p class="intro">See what someone observed, what’s still unknown, and where a builder should start.</p>
+      <h2 id="example-title">Keep the signal.<br><em>Lose the noise.</em></h2>
+      <p class="intro">A brief gives builders the source quote, what’s still unknown, and a place to start.</p>
       <a class="text-link" href="/start?demo=1">Play the example interview <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="example-record">
-      <div class="example-quote">
-        <div class="eyebrow">What the owner said</div>
-        <blockquote>“Yesterday I watched a merchant upload every document. The verification screen just kept spinning.”</blockquote>
-      </div>
-      <div class="example-brief">
-        <div class="eyebrow">What builders see</div>
-        <h3>Verification stalls after document upload</h3>
-        <dl>
-          <div><dt>Seen</dt><dd>The owner watched verification stall after one merchant uploaded their documents.</dd></div>
-          <div><dt>Open</dt><dd>How often does it happen, and which requests time out?</dd></div>
-          <div><dt>Start here</dt><dd>Check the document verification logs for the reported incident.</dd></div>
-        </dl>
+    <div class="case-stack" data-depth data-reveal>
+      <div class="case-layers" aria-hidden="true"><span></span><span></span></div>
+      <div class="example-record">
+        <div class="case-bar"><span><i aria-hidden="true"></i> Brief preview</span><span>CASE 001</span></div>
+        <div class="example-brief">
+          <div class="eyebrow">What builders see</div>
+          <h3>Verification stalls after document upload</h3>
+          <dl>
+            <div><dt>Seen</dt><dd>The owner watched verification stall after one merchant uploaded their documents.</dd></div>
+            <div><dt>Open</dt><dd>How often does it happen, and which requests time out?</dd></div>
+            <div><dt>Start here</dt><dd>Check the document verification logs for the reported incident.</dd></div>
+          </dl>
+        </div>
+        <details class="example-quote" open>
+          <summary>What the owner said</summary>
+          <blockquote>“Yesterday I watched a merchant upload every document. The verification screen just kept spinning.”</blockquote>
+        </details>
       </div>
     </div>
   </section>
 
-  <section class="closing" aria-labelledby="closing-title">
-    <div><p class="eyebrow">Ready when you are</p><h2 id="closing-title">Tell Birbal what’s going wrong.</h2></div>
-    <a class="button primary" href="/start">Start an interview <span aria-hidden="true">↗</span></a>
+  <section class="closing shell" aria-labelledby="closing-title">
+    <div class="closing-copy">
+      <p class="eyebrow">03 / Your turn</p>
+      <h2 id="closing-title">Start with<br><em>what’s broken.</em></h2>
+      <a class="button primary" href="/start">Start an interview <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="orb-stage" data-depth data-reveal aria-hidden="true">
+      <span class="spec">SIGNAL / OUT</span><span class="cross">+</span>
+      <div class="orb">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <i></i>
+      </div>
+    </div>
   </section>
 </main>
 
