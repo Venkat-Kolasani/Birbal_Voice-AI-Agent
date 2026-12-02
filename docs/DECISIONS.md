@@ -174,3 +174,7 @@ Template:
   - `xiaomi/mimo-v2.6-flash` 9 s, `Qwen3.8-Flash` 7 s + Scribe timeout, `Qwen3.7-Flash` 20 s, `claude-haiku-5-5` 2.2 s then a 403/62 s stall (needs the Anthropic-format route)
 - Order stays Gemini → Groq → Command Code. The alt provider is only hit when both free tiers are limited. Cost on a $10 plan: a full interview ≈ ₹2–5.
 - Benchmark (Groq gpt-oss-120b, 28 labelled sentences): **27/28 = 96%** grade accuracy; the one miss graded an opinion ("drivers are lazy") as Seen.
+
+## D-018 — Homepage voice-to-brief scene (2026-12-02)
+- Use a small Canvas 2D drawing with perspective-projected 3D geometry rather than a 3D library or a video download. No new dependency or service is required.
+- The longer, one-shot motion is limited to the public hero. It runs only in view, can be paused, and starts still on reduced-motion devices. Voice and Brief are selectable stills; an inline SVG covers unsupported or disabled JavaScript.
