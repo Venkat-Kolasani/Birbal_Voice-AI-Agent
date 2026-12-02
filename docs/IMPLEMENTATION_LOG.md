@@ -111,3 +111,7 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 - Built: `web/landing.html` at `/` (hero, self-playing interview example, four grades, privacy features, benchmark stats); the app moved to `/start`; links updated.
 - Providers set: Talker Groq gpt-oss-120b; Scribe Command Code gpt-5.6-luna; Gemini flash-lite in the chain. Benchmark 27/28 (96%).
 - Verified: all routes 200; landing checked in Chrome at 1440 px. 51 tests pass.
+
+## 2026-12-02 — Documentation and core-product review
+- Rewrote the README quickstart, added user, operations, and maintainer guides, and documented the first product improvements. Linked the three-page Lucidchart architecture; Lucid import preflight found no layout warnings or structural errors.
+- Verified current branch boundaries and reproduced quote/claim selection gaps in an in-memory fictional ledger. Next: prioritize an evidence verification fixture before implementation, and verify private voice only after integrating the pilot and voice changes.

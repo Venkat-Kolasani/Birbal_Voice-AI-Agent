@@ -174,3 +174,8 @@ Template:
   - `xiaomi/mimo-v2.6-flash` 9 s, `Qwen3.8-Flash` 7 s + Scribe timeout, `Qwen3.7-Flash` 20 s, `claude-haiku-5-5` 2.2 s then a 403/62 s stall (needs the Anthropic-format route)
 - Order stays Gemini → Groq → Command Code. The alt provider is only hit when both free tiers are limited. Cost on a $10 plan: a full interview ≈ ₹2–5.
 - Benchmark (Groq gpt-oss-120b, 28 labelled sentences): **27/28 = 96%** grade accuracy; the one miss graded an opinion ("drivers are lazy") as Seen.
+
+## D-018 — Separate user, operator and maintainer entry points (2026-12-02)
+- Keep README to a no-key quickstart and links. Put current behavior and branch boundaries in the guides rather than relying on buildathon instructions.
+- Link editable Lucidchart diagrams and retain the repository's Mermaid diagrams for offline or restricted access.
+- Recommend verified evidence before a provider or transport rewrite; see the [product roadmap](PRODUCT_ROADMAP.md) for the findings and release checks.

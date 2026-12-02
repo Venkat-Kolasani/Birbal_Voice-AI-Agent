@@ -4,34 +4,25 @@ You are building **Birbal**, a voice agent that interviews a problem owner and p
 
 Tagline: *"Akbar had Birbal. Now every builder does."* · *Problem bolo, Birbal samjhega.*
 
-**Read order:** this file, then `PLAN.md` (full plan: story, sample interview, sample brief, budgets, demo script), then `docs/DECISIONS.md`, `docs/ISSUES.md` and `docs/IMPLEMENTATION_LOG.md`. If this file and `PLAN.md` disagree, this file wins. Log the conflict in `docs/ISSUES.md`.
+**Start here:** read this file for constraints, then the [maintainer handoff](docs/MAINTAINER_GUIDE.md) for the current repo map, branch boundaries, and verification steps. See [architecture](docs/ARCHITECTURE.md) and the [roadmap](docs/PRODUCT_ROADMAP.md) before changing the core flow. `PLAN.md` and the buildathon steps below describe the original design and event, not current runtime behavior.
 
 ---
 
-## 0. Run (built before the event; see docs/IMPLEMENTATION_LOG.md for what is verified)
+## 0. Run
 
 ```bash
-uv sync                                                    # install (Python ≥3.11, pipecat-ai 1.12.0 pinned)
-cp .env.example .env                                       # add keys; never commit .env
-uv run uvicorn api:app --app-dir server --port 8000        # app at http://localhost:8000
-uv run pytest -q                                           # 46 tests, no keys needed
-uv run python server/simulate.py --turns 12                # interview-quality scorecard (needs LLM keys)
+uv sync --frozen
+uv run --frozen uvicorn api:app --app-dir server --port 8000
+uv run --frozen pytest -q
 ```
-- `/` is the landing page; the app is at `/start`; the public board is at `/board`.
-- Each interview is its own session, `/start?s=<id>`, saved to `data/sessions/<id>.json` (gitignored). A refresh resumes the interview; the start screen lists recent briefs, with redacted titles.
-- In voice mode, **Type instead** (`T`) switches to typing mid-interview without losing anything.
-- Interviews in progress autosave every 5 s. Approving creates a read-only share link, `/b/<token>`, with the builder and public versions only.
-- From a phone or another laptop: `./scripts/serve_lan.sh` (HTTPS on the LAN IP, port 8443). Use a phone hotspot.
-- `http://localhost:8000/start?demo=1` shows **Play demo**: replays `server/fixtures/demo_interview.json` with no keys. This is the demo fallback.
-- **Type instead** needs `GOOGLE_API_KEY` or `GROQ_API_KEY`.
-- **Start interview** (voice) also needs `DEEPGRAM_API_KEY`, plus the key for the chosen `TTS_PROVIDER`.
+Use [the fictional replay](http://localhost:8000/start?demo=1) without provider credentials. Live configuration, storage, and TURN are in the [operations guide](docs/OPERATIONS.md). The default branch is an unauthenticated demo; use fictional data only.
 
 ## 1. Hard constraints (never violate)
 
 1. **₹0 spend.** Use only free tiers and signup credits: Gemini free tier, Deepgram $200 credit, Sarvam ₹100 credit, Groq free tier, ElevenLabs free tier. Never add a paid service or one that needs a card.
 2. **Secrets live only in `.env`.** `.env` is gitignored, and `.env.example` lists the variable names. The browser never sees an API key.
 3. **No real company, bank or person names** in prompts, fixtures, tests or the demo. Use fictional ones: "Kaveri Bank", "Ravi on the platform team".
-4. **The owner approves before anything leaves the app.** Export happens only after the owner clicks Approve on the Review page.
+4. **Require owner approval before releasing a shareable brief.** This is not a guarantee that data stays in the app: speech and interview text can reach AI providers before review. Never describe approval as a control on earlier provider processing.
 5. **Redaction is enforced by code, not by asking an LLM.** Lower versions are generated only from already-redacted text.
 6. **The 90-minute gate.** The cascade voice spike must have mic → STT → Talker → TTS → speaker with barge-in working within **90 minutes from the start of step 1**. If not, switch to Plan B (Gemini Live, see `PLAN.md` §5) and log it in `docs/DECISIONS.md`.
 7. **Credit budget.** Sarvam TTS is for the final demo and rehearsals only. Use Deepgram Aura-2 while developing.
@@ -76,7 +67,9 @@ Judges score four things: friction removed, conversation quality, edge-case hand
 
 **Cut order if behind:** For everyone teaser, then text-mode fallback, then anything cosmetic.
 
-## 4. Architecture
+## 4. Original architecture plan
+
+For exact current modules, routes, and transport behavior, use the [architecture reference](docs/ARCHITECTURE.md) and the code. This section records the initial design and buildathon spike.
 
 ```
 Browser ─WebRTC (Pipecat SmallWebRTCTransport)─► Python server (Pipecat + FastAPI)
@@ -120,7 +113,9 @@ web/  index.html  review.html  app.css
 docs/ IMPLEMENTATION_LOG.md  ISSUES.md  DECISIONS.md
 ```
 
-## 6. Core logic specs
+## 6. Original core logic specs
+
+These are design goals; see the [architecture reference](docs/ARCHITECTURE.md) and [roadmap](docs/PRODUCT_ROADMAP.md) for current behavior and known differences.
 
 **Controller priority** (picks exactly one `focus` per turn):
 1. a pending consent question;
