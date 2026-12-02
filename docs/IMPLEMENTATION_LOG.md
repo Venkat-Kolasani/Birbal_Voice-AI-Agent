@@ -114,3 +114,4 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 
 ## 2026-12-02 — Public homepage redesign
 - Reworked the landing page around the interview workflow and a fictional evidence brief. Added a projected 3D voice-to-brief scene, reduced-motion stills and a no-JavaScript illustration. Interview, demo and board routes are unchanged.
+- Verified: `uv run --frozen pytest -q` passed 53 tests, including the homepage and its linked routes; `node --check web/landing-scene.js` passed. A Node canvas double checked the perspective bounds, pause/resume, replay, offscreen and background suspension, reduced motion and fallback. The preview rendered in Chrome at desktop and 375 px.

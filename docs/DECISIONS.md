@@ -175,6 +175,8 @@ Template:
 - Order stays Gemini → Groq → Command Code. The alt provider is only hit when both free tiers are limited. Cost on a $10 plan: a full interview ≈ ₹2–5.
 - Benchmark (Groq gpt-oss-120b, 28 labelled sentences): **27/28 = 96%** grade accuracy; the one miss graded an opinion ("drivers are lazy") as Seen.
 
-## D-018 — Homepage voice-to-brief scene (2026-12-02)
-- Use a small Canvas 2D drawing with perspective-projected 3D geometry rather than a 3D library or a video download. No new dependency or service is required.
-- The longer, one-shot motion is limited to the public hero. It runs only in view, can be paused, and starts still on reduced-motion devices. Voice and Brief are selectable stills; an inline SVG covers unsupported or disabled JavaScript.
+## D-019 — Homepage voice-to-brief scene (2026-12-02)
+- Context: Show how the interview becomes a brief without changing the interview or review experience.
+- Decision: Use Canvas 2D with perspective-projected 3D geometry, which requires no new dependency or service.
+- Alternatives: A 3D library adds a runtime to a single scene. Prerendered video adds an asset download and cannot switch between stills as easily.
+- Consequence: The longer, one-shot motion is limited to the public hero. It runs only in view, can be paused, and starts still on reduced-motion devices. Voice and Brief are selectable stills; an inline SVG covers unsupported or disabled JavaScript.

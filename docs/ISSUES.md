@@ -102,6 +102,13 @@ Template:
 - Cause: the LLM wrote a generalisation containing the number it was meant to hide.
 - Fix: `_safe_generalisation` in brief.py; test added.
 
+## ISS-016 — Homepage language labels render as boxes  [resolved]
+- When: 2026-12-02, homepage preview.
+- Symptom: The Hindi and Kannada labels showed missing-glyph boxes in Chrome on a VM without script-specific fonts.
+- Cause: The landing page used native-script names with no reliable font fallback.
+- Fix: Use English language names on the public page; the interview language picker is unchanged.
+- Verified: Chrome desktop and 375 px preview.
+
 ## Known risks to watch (not yet issues)
 - flash-lite daily quota unknown; if it 429s mid-event, Groq carries text mode (8K TPM is enough for typed turns and the Scribe) and voice degrades to typing.
 - Pooling API keys from several accounts may breach provider terms (Google APIs ToS 2(d); Groq 6.3(d)(iii)). The risk is suspension on demo day.
