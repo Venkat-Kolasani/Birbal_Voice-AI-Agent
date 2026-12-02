@@ -111,3 +111,6 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 - Built: `web/landing.html` at `/` (hero, self-playing interview example, four grades, privacy features, benchmark stats); the app moved to `/start`; links updated.
 - Providers set: Talker Groq gpt-oss-120b; Scribe Command Code gpt-5.6-luna; Gemini flash-lite in the chain. Benchmark 27/28 (96%).
 - Verified: all routes 200; landing checked in Chrome at 1440 px. 51 tests pass.
+
+## 2026-12-02 — Public homepage redesign
+- Reworked the landing page around the interview workflow and a fictional evidence brief. Added a projected 3D voice-to-brief scene, reduced-motion stills and a no-JavaScript illustration. Interview, demo and board routes are unchanged.

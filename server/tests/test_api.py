@@ -21,6 +21,14 @@ def replayed(c):
     return sid
 
 
+def test_landing_serves_scene_assets_and_existing_entry_points(client):
+    landing = client.get("/")
+    assert landing.status_code == 200
+    for path in ("/static/landing.css", "/static/landing-scene.js", "/start", "/start?demo=1", "/board"):
+        assert f'"{path}"' in landing.text
+        assert client.get(path).status_code == 200
+
+
 def test_brief_and_approve_flow(client, tmp_path):
     sid = replayed(client)
     b = client.get(f"/api/brief?s={sid}").json()
