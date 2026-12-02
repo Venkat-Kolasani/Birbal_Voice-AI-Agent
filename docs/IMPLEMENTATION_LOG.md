@@ -111,3 +111,15 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 - Built: `web/landing.html` at `/` (hero, self-playing interview example, four grades, privacy features, benchmark stats); the app moved to `/start`; links updated.
 - Providers set: Talker Groq gpt-oss-120b; Scribe Command Code gpt-5.6-luna; Gemini flash-lite in the chain. Benchmark 27/28 (96%).
 - Verified: all routes 200; landing checked in Chrome at 1440 px. 51 tests pass.
+
+## 2026-12-02 — Public homepage redesign
+- Reworked the landing page around the interview workflow and a fictional evidence brief. Added a projected 3D voice-to-brief scene, reduced-motion stills and a no-JavaScript illustration. Interview, demo and board routes are unchanged.
+- Verified: `uv run --frozen pytest -q` passed 53 tests, including the homepage and its linked routes; `node --check web/landing-scene.js` passed. A Node canvas double checked the perspective bounds, pause/resume, replay, offscreen and background suspension, reduced motion and fallback. The preview rendered in Chrome at desktop and 375 px.
+
+## 2026-12-02 — Page-wide 3D visual pass
+- Updated `web/landing.html`, `web/landing.css` and `web/landing-scene.js` with three isometric workflow objects, a stacked example brief with a collapsible quote, and an orbital final call to action. CSS perspective remains visible without motion; the pointer effect and one-shot reveals honor reduced motion.
+- Verified: 53 pytest tests passed, Node parsed the script, and a DOM double checked bounded tilt, touch and reduced-motion behavior, and one-shot reveals. Chrome preview screenshots at 1380 px and 375 px fit without horizontal overflow.
+
+## 2026-12-02 — Homepage review follow-up
+- Separated the single-use reveal marker from the active animation marker in `web/landing-scene.js`. Clear the active marker on completion or cancellation. In `web/landing.css`, follow the system color scheme and keep dark text on the bright closing card.
+- Verified: `node --check web/landing-scene.js`, 53 pytest tests, a Node DOM-double regression (completion, cancellation, no replay), and 4.5:1 or better contrast for the checked text pairs in both themes.

@@ -174,3 +174,9 @@ Template:
   - `xiaomi/mimo-v2.6-flash` 9 s, `Qwen3.8-Flash` 7 s + Scribe timeout, `Qwen3.7-Flash` 20 s, `claude-haiku-5-5` 2.2 s then a 403/62 s stall (needs the Anthropic-format route)
 - Order stays Gemini → Groq → Command Code. The alt provider is only hit when both free tiers are limited. Cost on a $10 plan: a full interview ≈ ₹2–5.
 - Benchmark (Groq gpt-oss-120b, 28 labelled sentences): **27/28 = 96%** grade accuracy; the one miss graded an opinion ("drivers are lazy") as Seen.
+
+## D-019 — Homepage voice-to-brief scene (2026-12-02)
+- Context: Show how the interview becomes a brief without changing the interview or review experience.
+- Decision: Use Canvas 2D with perspective-projected 3D geometry, which requires no new dependency or service.
+- Alternatives: A 3D library adds a runtime to a single scene. Prerendered video adds an asset download and cannot switch between stills as easily.
+- Consequence: The longer, one-shot motion is limited to the public hero. Other homepage sections use CSS perspective and brief, one-shot reveals. The hero runs only in view and can be paused; all motion honors reduced-motion preferences. The page stays readable with static 3D art and no JavaScript.
