@@ -179,4 +179,4 @@ Template:
 - Context: Show how the interview becomes a brief without changing the interview or review experience.
 - Decision: Use Canvas 2D with perspective-projected 3D geometry, which requires no new dependency or service.
 - Alternatives: A 3D library adds a runtime to a single scene. Prerendered video adds an asset download and cannot switch between stills as easily.
-- Consequence: The longer, one-shot motion is limited to the public hero. It runs only in view, can be paused, and starts still on reduced-motion devices. Voice and Brief are selectable stills; an inline SVG covers unsupported or disabled JavaScript.
+- Consequence: The longer, one-shot motion is limited to the public hero. Other homepage sections use CSS perspective and brief, one-shot reveals. The hero runs only in view and can be paused; all motion honors reduced-motion preferences. The page stays readable with static 3D art and no JavaScript.

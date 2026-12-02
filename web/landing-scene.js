@@ -210,3 +210,55 @@
   syncControl();
   queue();
 })();
+
+(() => {
+  "use strict";
+
+  const surfaces = document.querySelectorAll("[data-depth]");
+  const reveal = document.querySelectorAll("[data-reveal]");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+  function reset(surface) {
+    surface.style.removeProperty("--pitch");
+    surface.style.removeProperty("--yaw");
+  }
+
+  for (const surface of surfaces) {
+    surface.addEventListener("pointermove", (event) => {
+      if (!motion.matches || !pointer.matches || event.pointerType !== "mouse") return;
+      // The scene itself tilts; use its untransformed parent as the pointer reference.
+      const reference = surface.id === "scene" ? surface.parentElement : surface;
+      const {left, top, width, height} = reference.getBoundingClientRect();
+      if (!width || !height) return;
+      const offset = (value) => Math.max(-1, Math.min(1, 2 * value - 1));
+      surface.style.setProperty("--pitch", `${-9 * offset((event.clientY - top) / height)}deg`);
+      surface.style.setProperty("--yaw", `${9 * offset((event.clientX - left) / width)}deg`);
+    }, {passive: true});
+    surface.addEventListener("pointerleave", () => reset(surface));
+    surface.addEventListener("pointercancel", () => reset(surface));
+  }
+
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !motion.matches) continue;
+      entry.target.dataset.arrived = "";
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .28}) : null;
+
+  function syncMotion() {
+    if (motion.matches) {
+      for (const surface of reveal) {
+        if (!surface.hasAttribute("data-arrived")) observer?.observe(surface);
+      }
+    } else {
+      observer?.disconnect();
+      for (const surface of surfaces) reset(surface);
+    }
+  }
+
+  motion.addEventListener("change", syncMotion);
+  pointer.addEventListener("change", () => surfaces.forEach(reset));
+  syncMotion();
+})();
