@@ -36,4 +36,8 @@ Open [the fictional replay](http://localhost:8000/start?demo=1) and select **Pla
 | Pick up development, including as an AI coding agent | [AGENTS.md](AGENTS.md) · [Maintainer handoff](docs/MAINTAINER_GUIDE.md) |
 | Decide what to improve next | [Core-product roadmap](docs/PRODUCT_ROADMAP.md) |
 
+## Private pilot
+
+[Set up an invite-only Supabase pilot](docs/PRIVATE_PILOT.md) for work-email sign-in, owner-only interviews, and durable saves. The pilot is typing-only, disables public sharing, and must use a separate deployment and database from the fictional-data demo.
+
 Built for the AI Garage × Paytm Voice AI Buildathon with FastAPI, Pipecat, and plain HTML/CSS/JavaScript.

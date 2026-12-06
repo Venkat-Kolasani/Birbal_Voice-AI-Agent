@@ -32,7 +32,7 @@ Use **Share as is**, **Hide name**, or **Remove** for flagged items. **Hide name
 
 In the demo, **Approve and share** allows redacted downloads and creates a read-only link. Approval can also post to the demo problem board or create a GitHub issue if those integrations are configured. Review both shareable versions before approving. Give the builder the redacted link or the builder brief, not the interview URL or **For me** export. Edits can invalidate in-app approval but don't recall prior downloads or posts.
 
-The proposed [private typing pilot](https://github.com/Venkat-Kolasani/Birbal_Voice-AI-Agent/pull/2) instead uses an invited email account, a private list of the owner's interviews, and an approved redacted download rather than a public link or automatic post. Voice is not part of that pilot. See the [pilot privacy notice change](https://github.com/Venkat-Kolasani/Birbal_Voice-AI-Agent/pull/3) for what is shown before Start.
+In [private pilot mode](PRIVATE_PILOT.md), sign in with an invited email account and read the provider and storage notice before starting. You see only your interviews, and approval enables a redacted download rather than a public link or automatic post. Voice is not part of this pilot.
 
 ## What leaves the app
 

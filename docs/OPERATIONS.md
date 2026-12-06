@@ -1,6 +1,6 @@
 # Run and operate Birbal
 
-Scope: the demo on the default branch. The private typing pilot is proposed in [the pilot PR](https://github.com/Venkat-Kolasani/Birbal_Voice-AI-Agent/pull/2); use its [setup and limits](https://github.com/Venkat-Kolasani/Birbal_Voice-AI-Agent/blob/bf1227c4cda7e89e05f5551acdfe5204db4ad128/docs/PRIVATE_PILOT.md) rather than trying to make the demo private with the demo Supabase settings.
+Scope: the default demo mode. For authenticated typing, follow the [private pilot setup and limits](PRIVATE_PILOT.md) rather than trying to make the demo private with the demo Supabase settings.
 
 ## Local setup
 
