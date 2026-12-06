@@ -175,6 +175,11 @@ Template:
 - Order stays Gemini → Groq → Command Code. The alt provider is only hit when both free tiers are limited. Cost on a $10 plan: a full interview ≈ ₹2–5.
 - Benchmark (Groq gpt-oss-120b, 28 labelled sentences): **27/28 = 96%** grade accuracy; the one miss graded an opinion ("drivers are lazy") as Seen.
 
+## D-018 — Separate user, operator and maintainer entry points (2026-12-02)
+- Keep README to a no-key quickstart and links. Put current behavior and branch boundaries in the guides rather than relying on buildathon instructions.
+- Link editable Lucidchart diagrams and retain the repository's Mermaid diagrams for offline or restricted access.
+- Recommend verified evidence before a provider or transport rewrite; see the [product roadmap](PRODUCT_ROADMAP.md) for the findings and release checks.
+
 ## Private pilot — Supabase Auth and owner-scoped Postgres (2026-11-23)
 - Reuse the existing Supabase integration instead of adding a second identity vendor or a password store. Verify asymmetric session tokens at the server and scope all raw interview access to the signed account ID, not the email or an interview link.
 - Keep pilot interviews in a new service-role-only table. Do not import ownerless demo rows or accept a local write as a durable pilot save. Keep voice and app-initiated sharing disabled in the pilot until their rollout controls are ready.

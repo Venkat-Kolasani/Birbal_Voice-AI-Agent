@@ -102,13 +102,20 @@ Template:
 - Cause: the LLM wrote a generalisation containing the number it was meant to hide.
 - Fix: `_safe_generalisation` in brief.py; test added.
 
-## ISS-016 — Private pilot review findings [resolved]
+## ISS-026 — Private pilot review findings [resolved]
 - A raw owner download returned 200 without approval. The owner brief is now view-only; redacted downloads require approval.
 - Polling showed the reply before write acknowledgment. State now shows the previous turn and a pending-save notice until the write succeeds.
 - Shutting down before the autosave tick lost the last Scribe update. A graceful shutdown now drains notes with a deadline.
 - A resumed interview stayed below the eight-minute read-back threshold regardless of time passed. The clock now runs from the saved duration.
 - Demo landing links led to `404 Sharing is disabled in the private pilot.` The pilot opens its protected start page directly.
 - A denied review still showed approval and download controls. The page now shows them only once it has loaded the brief successfully.
+
+## ISS-018 — Evidence can be misquoted or omitted from the brief [open]
+- When: 2026-12-02, core-product review.
+- Symptom: A synthetic Scribe output's mismatched quote reached the brief. A separate observation in the same dimension replaced the original incident detail.
+- Cause: The merge does not match the quote to its source answer; the brief selects one claim per dimension.
+- Fix: Proposed in the [product roadmap](PRODUCT_ROADMAP.md); no runtime change in the docs work.
+- Verified: In-memory synthetic ledger and brief assembly.
 
 ## Known risks to watch (not yet issues)
 - flash-lite daily quota unknown; if it 429s mid-event, Groq carries text mode (8K TPM is enough for typed turns and the Scribe) and voice degrades to typing.
@@ -117,7 +124,7 @@ Template:
 - Kannada STT (Sarvam saaras auto-detect + codemix) is untested; Deepgram `multi` doesn't cover Kannada.
 - Voice failover is per interview, not mid-stream. A provider failing mid-interview switches the UI to typing (by design).
 - (Mitigated: Talker now defaults to Gemini.) Talker on Groq in the voice path has no automatic fallback (Pipecat's GroqLLMService). ~2k tokens/call × ~5 calls/min ≈ 10k TPM vs the published 8K TPM for gpt-oss-120b, so a voice interview could go silent mid-way. Check the dashboards at the event start; if Groq TPM ≤ 8K, set TALKER_PROVIDER=gemini.
-- Interviews in progress are only saved on End/Approve. A server restart mid-interview loses that interview.
+- (Mitigated by periodic autosave.) A server restart can still lose data since the last successful save; a redeploy can clear nonpersistent storage.
 - Gemini free-tier RPM/RPD unknown until signup; one interview ≈ 80 LLM calls (~10 RPM).
 - Groq `openai/gpt-oss-120b` published limit is 8K TPM, and may be lower on the free plan.
 - Sarvam credit: docs say ₹100, the pricing page says ₹1,000.

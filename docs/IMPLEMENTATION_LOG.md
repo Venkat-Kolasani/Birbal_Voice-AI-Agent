@@ -125,3 +125,7 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 
 ## 2026-11-23 23:50 IST — Private pilot privacy notice
 - Disclose Supabase sign-in and storage, pre-redaction AI processing, and all configured fallback providers. Keep Start disabled until the interview settings and notice load. Approval still only unlocks redacted downloads.
+
+## 2026-12-02 — Documentation and core-product review
+- Rewrote the README quickstart, added user, operations, and maintainer guides, and documented the first product improvements. Linked the three-page Lucidchart architecture; Lucid import preflight found no layout warnings or structural errors.
+- Verified current branch boundaries and reproduced quote/claim selection gaps in an in-memory fictional ledger. Next: prioritize an evidence verification fixture before implementation, and verify private voice only after integrating the pilot and voice changes.
