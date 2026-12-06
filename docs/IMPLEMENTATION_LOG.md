@@ -128,3 +128,7 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 - Verified: `pytest -q` (61 passed) and `node --test scripts/voice.test.cjs` (7 passed). Authenticated admission and per-user quotas still gate a public rollout.
 - Chrome with synthetic speech confirmed mute stayed on at negotiation checkpoints. A resume before the first answer now repeats the question as a resume prompt rather than appending a second opening. This and the queued-resume cancellation are covered by 64 Python tests.
 - The reconnect prompt now supplies the question to the Scribe and preserves the Talker's opening context if the first reply failed. Covered by regressions for reconnect after an idle nudge and after an unanswered first turn.
+
+## 2026-12-02 — Documentation and core-product review
+- Rewrote the README quickstart, added user, operations, and maintainer guides, and documented the first product improvements. Linked the three-page Lucidchart architecture; Lucid import preflight found no layout warnings or structural errors.
+- Verified current branch boundaries and reproduced quote/claim selection gaps in an in-memory fictional ledger. Next: prioritize an evidence verification fixture before implementation, and verify private voice only after integrating the pilot and voice changes.

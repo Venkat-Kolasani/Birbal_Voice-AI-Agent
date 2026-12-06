@@ -2,7 +2,11 @@
 
 *"Akbar had Birbal. Now every builder does."*
 
-Birbal interviews a problem owner by voice or text. It grades every claim as it goes (Dekha, Suna, Socha or Chahiye), asks for consent the moment something private is said, and writes a brief that has been redacted by code into three versions. Nothing is shared until the owner approves.
+Birbal interviews a problem owner by voice or text. The Talker asks one question at a time; the Scribe classifies claims and flags sensitive details in the background. The owner reviews three versions of the brief before releasing the redacted versions.
+
+**Scope:** this reference describes the default demo, not an authenticated production service. The [Lucidchart document](https://lucid.app/lucidchart/871bacd7-3e29-44f7-bdcf-471230ae42d0/view?referringApp=other+mcp+clients) has three editable diagrams: runtime and trust boundaries, one voice turn, and review/release. The diagrams below stay in the repository for readers without Lucid access.
+
+**Trust boundary:** the default demo does not authenticate interview owners. Configured speech providers can receive audio, and the Talker and Scribe receive raw interview text. The optional later wording pass sees redacted input; approval controls release of the shareable brief, not provider requests or storage. See [operations](OPERATIONS.md) for deployment modes and the [maintainer handoff](MAINTAINER_GUIDE.md) for the separate voice and pilot branches.
 
 ---
 
@@ -66,14 +70,14 @@ flowchart TD
     SC -.-> L["Merge into the claim ledger"]
     L -.-> K["Controller recomputes the gap report"]
     D --> N["ControllerNote<br/>attach [controller] note to last user message"]
-    K -.->|"used on the next turn"| N
-    N --> E["Talker LLM (Gemini; Groq failover)<br/>one question ≤ 25 words, echoes one detail"]
+    K -.->|"used when available"| N
+    N --> E["Configured Talker LLM<br/>prompt asks for one short question and one echoed detail"]
     E --> F["TTS: Sarvam bulbul:v3 / Aura / ElevenLabs"]
     F --> G["Owner hears Birbal<br/>(barge-in after 2 words)"]
     E -- "on_assistant_turn_stopped" --> H["session.add_birbal()"]
 ```
 
-**Why the Talker never waits for the Scribe:** the Scribe is off the hot path and lags one turn. The Talker always sees the raw latest answer, plus the controller note built from everything up to the previous turn. Latency equals STT + one LLM call + TTS, never two LLM calls.
+**Why the Talker never waits for the Scribe:** the Talker sees the latest answer and a controller note built from completed extraction. The note can lag by more than one turn when a provider is slow or fails. The reply path includes one Talker request, not a synchronous Scribe request; turn detection, transport and provider timings also affect latency.
 
 ---
 
@@ -93,7 +97,7 @@ sequenceDiagram
     P-->>S: interim text (live line in UI)
     P->>S: final turn → add_owner()
     S-)SC: run in background
-    S->>C: gap report (ledger as of last turn)
+    S->>C: gap report (completed notes so far)
     C->>T: transcript + [controller] FOCUS / CONSENT / CONTRADICTION / READBACK
     T->>V: one short question
     V->>O: Birbal speaks
@@ -117,7 +121,7 @@ flowchart TD
     Q4 -- yes --> R5["FOCUS = first unsettled dimension in brief order<br/>(with example question shapes)"]
 ```
 
-**Scoring per dimension:** `0` = nothing; `1` = only Socha/Suna or adjectives; `2` = Dekha (observed) plus an anchor (a number, a role or an incident). An "I don't know" with a lead ("ask the platform team") counts as settled.
+**Scoring per dimension:** `0` = nothing; `1` = weak or missing evidence; `2` typically requires an observed, anchored claim. Success tests, constraints and confidentiality have separate rules. The controller currently considers an explicit unknown settled even if no lead was extracted. Consent and open contradictions take priority over time-based read-back.
 
 **The 9 dimensions:** current state · who · workaround · impact · frequency · constraints · already tried · confidential · success test.
 
@@ -138,7 +142,7 @@ flowchart LR
     LC -- "safe" --> A["Approve → export .md/.json<br/>+ share link /b/token"]
 ```
 
-Known limit, stated openly: a paraphrase ("about twelve hundred") isn't caught by the leak check. That's why redaction runs **before** any AI ever sees text meant for builders.
+Known limit: the leak check can miss paraphrases and unflagged details, so owners still need to check the audience previews. Redaction runs before the optional wording pass, not before the Talker or Scribe. Review waits a bounded time for pending notes; completeness and quote verification are [known gaps](PRODUCT_ROADMAP.md#what-the-code-supports-today).
 
 ---
 
@@ -155,7 +159,7 @@ flowchart TD
     subgraph Voice["Voice interview"]
         V1["Start: pick healthy provider + key"] --> V2["Pipeline running"]
         V2 -- "fatal error, or 2 errors in 10 s" --> V3["status = error"]
-        V3 --> V4["UI auto-switches to typing<br/>same session, nothing lost"]
+        V3 --> V4["UI auto-switches to typing<br/>same session; interim speech may be lost"]
         V2 -- "page refresh / tab closed" --> V5["Disconnect ≠ end;<br/>resume by typing"]
     end
     subgraph Data["Data safety"]
@@ -259,10 +263,10 @@ Every bonus point comes from one structure, the ledger:
 | Cascade (STT → LLM → TTS) instead of an all-in-one voice model | a human Indian voice (Sarvam) needs a swappable TTS; every turn's prompt is under our control |
 | Talker + Scribe split | low latency (one LLM call on the hot path) plus deep extraction in the background, like an interviewer and a note-taker |
 | Deterministic controller | the interview adapts to unseen problems without a fixed question list; testable |
-| Redaction in code before AI | confidentiality doesn't depend on asking an AI nicely; enforced server-side |
+| Redaction in code before audience wording | deterministic release controls; upstream AI still receives interview content |
 | Smart-turn + 0.4 s VAD + 2-word barge-in | patient listening without long pauses; noise doesn't interrupt |
-| Key pools + provider failover + degrade to typing | the demo never dies on a rate limit or a mic failure |
-| Sessions on disk, atomic writes, autosave | several judges, restarts and refreshes are all safe |
+| Provider failover and typing fallback | text can retry alternate configured providers; voice can continue by typing |
+| Sessions on disk, atomic writes, autosave | saved sessions can be reopened; unsaved turns and ephemeral disks can lose data |
 | Plain HTML/JS, one CSS token file | enterprise look with zero build step; light theme for projectors |
 | ₹0 stack | Gemini / Groq free tiers, Deepgram $200 credit, Sarvam credit, open-source Pipecat |
 
@@ -274,9 +278,9 @@ Every bonus point comes from one structure, the ledger:
 |---|---|
 | Event demo | laptop: `uv run uvicorn api:app --app-dir server --port 8000` |
 | Phone / other laptop | `./scripts/serve_lan.sh` (HTTPS on the LAN IP, self-signed certificate), over a phone hotspot |
-| Public, typed only | any long-running Python host + persistent disk (`BIRBAL_DATA`) |
-| Public, voice | needs TURN: Pipecat `DailyTransport` (Daily free tier), Pipecat Cloud, or SmallWebRTC + coturn |
-| Production must-dos | owner auth, paid AI tiers (free tiers may use data for training), HTTPS, per-session secrets |
+| Hosted demo, typed | long-running Python service and persistent storage if sessions must survive a deploy |
+| Hosted demo, voice | HTTPS, existing SmallWebRTC transport, TURN for restricted networks; verify actual two-way audio |
+| Real company data | authenticated pilot, approved provider terms, owner access and durability checks; see [operations](OPERATIONS.md#real-use-is-a-separate-gate) |
 
 **Voice process limits:** Set `VOICE_MAX_CONCURRENT` (default 4) and `VOICE_MAX_SECONDS` (900 s) for one server process. The browser has 15 s to reach bot-ready; `VOICE_REPLY_TIMEOUT_SECONDS` (12 s) bounds the wait for speech after an opening or a committed owner turn. Voice failures leave committed transcript entries in the interview so typing can pick up. To resume voice, the browser starts a new peer in the same interview.
 
