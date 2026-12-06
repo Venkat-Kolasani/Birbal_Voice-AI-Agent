@@ -175,6 +175,11 @@ Template:
 - Order stays Gemini → Groq → Command Code. The alt provider is only hit when both free tiers are limited. Cost on a $10 plan: a full interview ≈ ₹2–5.
 - Benchmark (Groq gpt-oss-120b, 28 labelled sentences): **27/28 = 96%** grade accuracy; the one miss graded an opinion ("drivers are lazy") as Seen.
 
+## D-018 — Separate user, operator and maintainer entry points (2026-12-02)
+- Keep README to a no-key quickstart and links. Put current behavior and branch boundaries in the guides rather than relying on buildathon instructions.
+- Link editable Lucidchart diagrams and retain the repository's Mermaid diagrams for offline or restricted access.
+- Recommend verified evidence before a provider or transport rewrite; see the [product roadmap](PRODUCT_ROADMAP.md) for the findings and release checks.
+
 ## D-019 — Homepage voice-to-brief scene (2026-12-02)
 - Context: Show how the interview becomes a brief without changing the interview or review experience.
 - Decision: Use Canvas 2D with perspective-projected 3D geometry, which requires no new dependency or service.

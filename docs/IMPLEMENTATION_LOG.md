@@ -123,3 +123,7 @@ Status per module. **Verified** = covered by tests (31 passing) and/or a Chrome 
 ## 2026-12-02 — Homepage review follow-up
 - Separated the single-use reveal marker from the active animation marker in `web/landing-scene.js`. Clear the active marker on completion or cancellation. In `web/landing.css`, follow the system color scheme and keep dark text on the bright closing card.
 - Verified: `node --check web/landing-scene.js`, 53 pytest tests, a Node DOM-double regression (completion, cancellation, no replay), and 4.5:1 or better contrast for the checked text pairs in both themes.
+
+## 2026-12-02 — Documentation and core-product review
+- Rewrote the README quickstart, added user, operations, and maintainer guides, and documented the first product improvements. Linked the three-page Lucidchart architecture; Lucid import preflight found no layout warnings or structural errors.
+- Verified current branch boundaries and reproduced quote/claim selection gaps in an in-memory fictional ledger. Next: prioritize an evidence verification fixture before implementation, and verify private voice only after integrating the pilot and voice changes.
