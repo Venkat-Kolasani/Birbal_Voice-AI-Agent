@@ -102,6 +102,19 @@ Template:
 - Cause: the LLM wrote a generalisation containing the number it was meant to hide.
 - Fix: `_safe_generalisation` in brief.py; test added.
 
+## ISS-016 — Homepage language labels render as boxes  [resolved]
+- When: 2026-12-02, homepage preview.
+- Symptom: The Hindi and Kannada labels showed missing-glyph boxes in Chrome on a VM without script-specific fonts.
+- Cause: The landing page used native-script names with no reliable font fallback.
+- Fix: Use English language names on the public page; the interview language picker is unchanged.
+- Verified: Chrome desktop and 375 px preview.
+
+## ISS-017 — Homepage reveals replayed after a motion preference change [resolved]
+- Symptom: Turning reduced motion off replayed reveals that had already run or been cancelled.
+- Cause: The animation trigger was also the marker for a consumed reveal.
+- Fix: Set a separate consumed marker; clear the trigger on completion or reduced motion.
+- Verified: Node DOM-double regression for all three reveal types, cancellation and no replay.
+
 ## ISS-018 — Evidence can be misquoted or omitted from the brief [open]
 - When: 2026-12-02, core-product review.
 - Symptom: A synthetic Scribe output's mismatched quote reached the brief. A separate observation in the same dimension replaced the original incident detail.

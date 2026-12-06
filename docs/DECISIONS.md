@@ -179,3 +179,9 @@ Template:
 - Keep README to a no-key quickstart and links. Put current behavior and branch boundaries in the guides rather than relying on buildathon instructions.
 - Link editable Lucidchart diagrams and retain the repository's Mermaid diagrams for offline or restricted access.
 - Recommend verified evidence before a provider or transport rewrite; see the [product roadmap](PRODUCT_ROADMAP.md) for the findings and release checks.
+
+## D-019 — Homepage voice-to-brief scene (2026-12-02)
+- Context: Show how the interview becomes a brief without changing the interview or review experience.
+- Decision: Use Canvas 2D with perspective-projected 3D geometry, which requires no new dependency or service.
+- Alternatives: A 3D library adds a runtime to a single scene. Prerendered video adds an asset download and cannot switch between stills as easily.
+- Consequence: The longer, one-shot motion is limited to the public hero. Other homepage sections use CSS perspective and brief, one-shot reveals. The hero runs only in view and can be paused; all motion honors reduced-motion preferences. The page stays readable with static 3D art and no JavaScript.
